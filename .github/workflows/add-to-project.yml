@@ -1,0 +1,32 @@
+# Add new and reopened issues to the IthacaThings Kanban project.
+#
+# The org is on the Free plan, which allows only one built-in
+# "Auto-add to project" workflow per project; that one covers
+# ttn-multitech-cm, so this repo uses the action instead.
+#
+# Issue events always run the workflow from the default branch (main).
+#
+# ADD_TO_PROJECT_TOKEN: a fine-grained token (resource owner
+# IthacaThings) with Organization permissions -> Projects: Read and
+# write, stored as a repository secret. The default GITHUB_TOKEN
+# cannot write to organization projects.
+
+name: Add to project
+
+on:
+  issues:
+    types:
+      - opened
+      - reopened
+      - transferred
+
+permissions: {}
+
+jobs:
+  add-to-project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05 # v2.0.1
+        with:
+          project-url: https://github.com/orgs/IthacaThings/projects/1
+          github-token: ${{ secrets.ADD_TO_PROJECT_TOKEN }}
